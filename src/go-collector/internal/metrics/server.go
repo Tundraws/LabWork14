@@ -37,7 +37,7 @@ func NewServer(address string, registry *Registry, store *pipeline.AggregateStor
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
 		}
-		http.ServeContent(w, nil, "climate_windows.arrow", time.Now().UTC(), bytes.NewReader(buffer.Bytes()))
+		_, _ = w.Write(buffer.Bytes())
 	})
 	return &http.Server{
 		Addr:              address,

@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"log/slog"
+	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -76,6 +77,7 @@ func (c *EtcdCoordinator) AssignedShards(ctx context.Context, workerID string, s
 		parts := strings.Split(string(kv.Key), "/")
 		workers = append(workers, parts[len(parts)-1])
 	}
+	sort.Strings(workers)
 	index := 0
 	for i, id := range workers {
 		if id == workerID {

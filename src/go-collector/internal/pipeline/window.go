@@ -63,6 +63,14 @@ func (a *WindowAggregator) Flush(now time.Time) []climate.WindowAggregate {
 
 func (a *WindowAggregator) close(shardID int, now time.Time) climate.WindowAggregate {
 	state := a.windows[shardID]
+	if state.count == 0 {
+		return climate.WindowAggregate{
+			ShardID:     shardID,
+			WindowStart: state.start,
+			WindowEnd:   state.end,
+			CollectorID: a.collectorID,
+		}
+	}
 	return climate.WindowAggregate{
 		ShardID:        shardID,
 		WindowStart:    state.start,

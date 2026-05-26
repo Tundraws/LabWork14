@@ -38,6 +38,10 @@
 Проблема: `docker compose config` падал, если пользователь ещё не скопировал `.env.example`.  
 Как исправлено: `.env` подключён как optional env file, а `.env.example` остаётся документированным шаблоном, не production env file.
 
+Что сгенерировал ИИ: односторонний Python benchmark.  
+Проблема: Telegram code-review бот не принял лабораторную, потому что не было явного измерения Go-сборщика, общего Go vs Python графика и полноценного отчёта по скорости, памяти и CPU.  
+Как исправлено: добавлен Go benchmark mode `go run ./cmd/collector --benchmark`, общий benchmark runner в `scripts/python_collector_benchmark.py`, локальный mock NASA endpoint для одинаковой нагрузки, CSV `docs/benchmark_results.csv`, отчёт `docs/performance_report.md` и графики `docs/benchmark_throughput.png`, `docs/benchmark_resources.png`.
+
 ## Runtime issues
 
 - `go mod tidy` сначала упал из-за сетевого timeout при скачивании `golang.org/x/crypto`; после разрешения сетевого доступа зависимости скачались и появился `go.sum`.
@@ -51,6 +55,8 @@
 - Добавлен Arrow stream endpoint `/arrow`, а не только файловая запись IPC.
 - Добавлен optional Rust validator adapter в Python-анализатор.
 - Добавлено автообновление Streamlit dashboard.
+- Добавлен воспроизводимый отчёт Go vs Python по throughput, памяти и CPU.
+- Исправлены замечания review: стабильная сортировка etcd workers, проверка нулевого окна, простой `w.Write` для Arrow endpoint, порядок `st.set_page_config`.
 - Добавлен Docker Compose с named volumes/networks и healthchecks.
 - Добавлен Kubernetes HPA вместо ручного `--scale`.
 - Добавлена CI-проверка Go/Python/Rust.

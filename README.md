@@ -107,7 +107,12 @@ cd src/python-analyzer
 python scripts/python_collector_benchmark.py
 ```
 
-Скрипт сохраняет `data/benchmark/collector_benchmark.csv` и `data/benchmark/collector_benchmark.png`.
+Скрипт запускает локальный mock NASA endpoint, измеряет Go и Python при одинаковых `repeat`/`concurrency`, затем сохраняет:
+
+- `docs/benchmark_results.csv` — таблица скорости, памяти, CPU и успешных запросов;
+- `docs/performance_report.md` — отчёт Go vs Python;
+- `docs/benchmark_throughput.png` — сравнительный график throughput;
+- `docs/benchmark_resources.png` — сравнительный график памяти и CPU.
 
 ## Примеры API
 
@@ -150,7 +155,7 @@ curl http://localhost:8000/summary
 - Apache Arrow RecordBatch stream через `/arrow` и Python `ArrowHTTPClient`;
 - Rust/PyO3 библиотека валидации, встроенная в Python через optional adapter;
 - Dockerfile для каждого сервиса и Kubernetes HPA;
-- Python asyncio benchmark с CSV/PNG результатами;
+- сравнение производительности Go vs Python с одинаковой нагрузкой, CPU/RSS, CSV, Markdown-отчётом и графиками в `docs/`;
 - NATS streaming между Go и Python;
 - sliding-window buffer для потоковых агрегатов;
 - FastAPI/Streamlit dashboard с автообновлением актуальной аналитики.

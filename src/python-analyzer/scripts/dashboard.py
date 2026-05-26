@@ -11,10 +11,10 @@ from climate_pipeline.services.analysis import ClimateAnalyzer
 
 def main() -> None:
     settings = get_settings()
+    st.set_page_config(page_title="Climate Pipeline", layout="wide")
     st_autorefresh(interval=settings.dashboard_refresh_seconds * 1000, key="climate-refresh")
     analyzer = ClimateAnalyzer()
     frame = analyzer.clean(analyzer.load_arrow(Path(settings.arrow_input_path)))
-    st.set_page_config(page_title="Climate Pipeline", layout="wide")
     st.title("Анализ климатических изменений")
     st.metric("Окон агрегации", frame.height)
     if frame.is_empty():
