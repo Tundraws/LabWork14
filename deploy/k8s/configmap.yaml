@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: climate-pipeline-config
+data:
+  HTTP_ADDRESS: ":8080"
+  NASA_BASE_URL: "https://api.nasa.gov/planetary/earth/assets"
+  ETCD_ENDPOINTS: "etcd:2379"
+  NATS_URL: "nats://nats:4222"
+  NATS_SUBJECT: "climate.windows"
+  SHARD_COUNT: "6"
+  WINDOW_SIZE: "30s"
+  POLL_INTERVAL: "10s"
+  REQUEST_TIMEOUT: "8s"
+  ENABLE_ARROW_FILE: "true"
+  ARROW_OUTPUT_PATH: "data/climate_windows.arrow"

@@ -1,0 +1,71 @@
+services:
+  etcd:
+    image: bitnami/etcd:3.5
+    environment:
+      ALLOW_NONE_AUTHENTICATION: "yes"
+      ETCD_ADVERTISE_CLIENT_URLS: http://etcd:2379
+    healthcheck:
+      test: ["CMD", "etcdctl", "endpoint", "health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [climate-net]
+    volumes: [etcd-data:/bitnami/etcd]
+
+  nats:
+    image: nats:2.10-alpine
+    command: ["-m", "8222"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://localhost:8222/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+    networks: [climate-net]
+
+  go-collector:
+    build:
+      context: ./src/go-collector
+    env_file:
+      - path: .env
+        required: false
+    depends_on:
+      etcd:
+        condition: service_healthy
+      nats:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/app/collector", "--healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks: [climate-net]
+    volumes:
+      - climate-data:/app/data
+    restart: unless-stopped
+
+  python-analyzer:
+    build:
+      context: ./src/python-analyzer
+    env_file:
+      - path: .env
+        required: false
+    depends_on:
+      nats:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    networks: [climate-net]
+    volumes:
+      - climate-data:/app/data
+    restart: unless-stopped
+
+networks:
+  climate-net:
+    driver: bridge
+
+volumes:
+  climate-data:
+  etcd-data:
